@@ -1,0 +1,748 @@
+\documentclass[12pt, letterpaper]{extarticle}
+\usepackage{mathrsfs}
+\usepackage{math}
+\usepackage{graphicx}
+\allowdisplaybreaks
+ 
+\begin{document}
+\begin{titlepage}
+	\centering
+	\vspace*{1cm}
+
+	{\Huge\bfseries Analysis I \par}
+	\vspace{0.5cm}
+	{\Large Lobre \par}
+	\vspace{1.5cm}
+
+	\includegraphics[width=0.7\textwidth]{Cover.png}
+	\vfill
+\end{titlepage}
+\newpage
+\tableofcontents
+
+\newpage
+ 
+\section{Sets, functions, cardinality}
+\begin{definition}
+	A function is a set \(\mathscr{F}\subseteq\R\times\R\) where \((a,f(a)\in\mathscr{F})\)
+\end{definition}
+\begin{definition}
+	The domain \(\domain(f)=\set{a\in\R|(a,b)\in\mathscr{F} \textnormal{for some }b}\iff\) Let \(\mathscr{F}\subseteq S\times T\) then \(\domain(f)\subseteq S \st \forall d\in \domain(f), \exists! t \in T \st (d,t)\in\mathscr{F}\)
+\end{definition}
+\begin{definition}
+	The codomain is T for \(\mathscr{F}\subseteq S\times T\)
+\end{definition}
+\begin{definition}
+	\(\range{(\mathscr{F})}=\set{b\in T |(a,b)\in\mathscr{F}\textnormal{ for some }a \in S}\)
+\end{definition}
+\begin{definition}
+	\(f:x\to y\) is injective iff \(f(x_1)=f(x_2) \implies x_1=x_2 \,\,\, \forall x_1,x_2\in X\) 
+\end{definition}
+\begin{definition}
+	\(f:x\to y\) is surjective iff \(\forall y\in Y, \exists x\in X \st f(x)=y \iff \textnormal{range}(f)=Y \)
+\end{definition}
+\begin{theorem}
+	\(\mathscr{F}^{-1}\) is a function iff \(\mathscr{F}\) is injective
+\end{theorem}
+\begin{proof}
+	By definition 
+	\[(b,a_1),(b,a_2)\in \mathscr{F}^{-1} \implies a_1=a_2\]
+	Similarly
+	\[(a_1,b),(a_2,b)\in \mathscr{F} \implies a_1=a_2 \implies \mathscr{F}\textnormal{ is injective }\]
+\end{proof}
+\begin{definition}
+	f is bijective iff f is injective and surjective
+\end{definition}
+\begin{definition}
+	For \(|X|=|Y|, \exists f:X\to Y\) which is bijective
+\end{definition}
+\begin{theorem}
+	\(|S|=|T|, |T|=|U| \implies |S|=|U|\)
+\end{theorem}
+\begin{proof}
+	By definition, \(f:S\to T, g:T\to U\) is bijective \\
+	Let \(h=g\circ f:S\to U\) \\
+	\(\bullet \textnormal{ Injectivity:}\)
+	\begin{align*}
+		h(s_1) &= h(s_2)\,\, \forall s_1,s_2 \in S \\
+		\implies g\circ f(s_1) &= g\circ f(s_2) \\
+		\implies f(s_1) &= f(s_2) \\
+		\implies s_1 &= s_2 \\
+	\end{align*}
+	\(\bullet \textnormal{ Surjectivity:}\)
+	\begin{align*}
+		\forall u\in U, \exists t\in T \st g(t)=u \textnormal{ furthermore },\\
+		\exists s\in S f(s)=t \textnormal{ since g and t are surjective, }\\
+		h(s)=g\circ f(s) = g(t) = u \tf \textnormal{surjective}
+	\end{align*}
+\end{proof}
+\begin{definition}
+	A set is countable iff it is finite or it has the same cardinality of \(\N\). Furthermore
+	It forms a bijection with \(\N\)
+\end{definition}
+\begin{theorem}
+	Cantor Bernstien Theorem\\
+	if \(\abs{S}\leq \abs{T} \land \abs{T}\leq\abs{T}\) then \(\abs{S}=\abs{T}\)
+\end{theorem}
+\begin{definition}
+	Pideonhole Principle \\
+	If S is finite, then \(g:S\to S\) is injective iff its surjective
+\end{definition}
+
+\newpage
+
+\section{Natural Numbers, Induction, and Conbinatoric identites}
+\subsection{Natural Numbers and Induction}
+\begin{definition}
+	Mathematical Induction
+	\[(A\subseteq \N)\land (1\in A) \land (\forall x\in A \to x+1\in A) \implies A=\N\]
+\end{definition}
+\begin{definition}
+	Well Ordering Principle
+	\[(\forall B \subseteq A \land A,B \neq \emptyset) \implies (\exists x(x\in B \land \forall y (y\in B \land x \neq y \to x<y)))\]
+\end{definition}
+\begin{theorem}
+	Induction \(\iff\) Well Ordering Principle
+\end{theorem}
+\begin{proof}
+	(\(\implies\))\\
+	\(A \neq \emptyset\), Suppose A has no smallest element 
+	\[\tlet B=\set{n\in \N | n\notin A}\]
+	(Base) \(k=1, 1\in B \tf 1 \notin A\) as that would be the smallest element \\
+	(Induc) Supppose \(k\in B \tf \set{1,2,...k}\notin A\) \\
+	Since \(k+1\notin A\) as it would be the smallest element \(\tf \set{1,2,3,...k+1}\nsubseteq A \tf k+1\in B\)
+	By induction, every \(n\in \N\) is in B \(\tf A = \emptyset \tf\) a contradiction\\
+	(\(\impliedby\))\\
+	By contrapositive
+	\[(A\subseteq \N)\land (1\in A) \land (\forall x\in A \to x+1\in A) \land A\neq\N\]
+	By the conditions set on A, \(A\subset \N \implies \exists n\in \N \st n \notin A\)\\
+	Let \(B=\set{n\in \N | n \notin A}, B\neq\emptyset\) and notice that, by initial conditions \(1\notin B\text{ as } 1\in A\), now, assume \\
+	\(2\in B\) and 2 is the smallest element of B, however, by conditions of A, \(2=1+1\in A \tf 2\notin B\) Generally, for the smallest element \(m\in B\) \(\exists m-1 \in A \st m-1+1\in A \implies m\in A \tf m \notin B \tf\) as this continues, it can be concluded that B lack a minimum whilst being nonempty which disobeys the well ordering principle\\
+	Therefore, proof by contrapositive.
+\end{proof}
+\subsection{Combinatorics}
+\begin{definition}
+	Conbination function 
+	\[\vect{n \\ r}= \frac{n!}{r!(n-r)!}, \,\, \vect{0 \\ 0}=1\]
+\end{definition}
+\begin{definition}
+	Pascals Identity
+	\[\vect{n \\ r}+\vect{n \\ r+1}=\vect{n+1 \\ r+1}\]
+	\[\vect{n \\ r}=\vect{n-1 \\ r}=\vect{n-1 \\ r-1}\]
+\end{definition}
+
+\section{Fields, Dedekind Cuts construction, and Archemedian Property}
+\subsection{Fields}
+\begin{definition}
+	Fields \\
+	A field is an algebraic structure, defined on 2 operations ("addition" and "multiplication")
+	\[+: F\times F \to F \,\,\, \cdot: F\times F \to F\]
+	And following a set of axioms being:\\
+	\(\bullet\) General Field Axioms
+	\begin{enumerate}
+		\item Assosiativity of operations
+		\item Commutativity of operations
+		\item Existance of operator specific identities
+		\item Existance of operator specific inverses (excluding the additative identity which lacks a multiplicative identity)
+		\item Distributivity
+	\end{enumerate}
+\end{definition}
+\begin{definition}
+	Ordered Fields \\
+	Fields with a defined ordered with the following axioms\\
+	Define \(P=\)"positive" elements of F
+	\begin{enumerate}
+		\item Trichotomy: \[\forall a \in F, a\textnormal{ is either }, \text{ i) }a\in P \text{ ii) }-a\in P \text{ iii) }a=0(\textnormal{ the additative identity })\]
+		\item Positive closure under both operations: \[a,b\in P \implies a+b\in P\land a\cdot b\in P \]
+	\end{enumerate}
+\end{definition}
+To characterize \(\R\) (or any continuouus ordered fields), 1 more axiom is required to uniquely characterize them
+\begin{definition}
+	Supremum \\
+	a is a supremum of A if, \\
+	1) \(a \geq y \,\, \forall y \in A\)\\
+	2) \(\forall z \in \set{z|z\geq y \,\,\, \forall y\in A} \implies x\leq z\)\\
+	This supremum is notated as such \(a=\sup A\)
+\end{definition}
+\begin{definition}
+	Infimum \\
+	a is a infimum of A if, \\
+	1) \(a \leq y \,\, \forall y \in A\)\\
+	2) \(\forall z \in \set{z|z\leq y \,\,\, \forall y\in A} \implies x\geq z\)\\
+	This infimum is notated as such \(a=\inf A\)
+\end{definition}
+\begin{definition}
+	Supremum Proprety \\
+	If \(A\subset F\) is non empty and boudned above, then A has a supremum in F, \(\alpha=\sup A \in F\)
+\end{definition}
+By requiring this supremum property, \(\R\) is fully characterized
+\subsection{Dedekinds Construction}
+A way to construct the real numbers
+\begin{definition}
+	Dedekind Cuts \\ 
+	A set whose supremum may be utilized to contruct real numbers with the following properties being:
+	\begin{enumerate}
+		\item \(\alpha \subset \Q \land \alpha \neq \emptyset\)
+		\item \(x\in \alpha \land y<x \implies y \in \alpha\)
+		\item \(\forall x\in \alpha, \exists y\in \alpha \st x<y\)
+	\end{enumerate}
+\end{definition}
+With this, all real numbers may be constructed rigorously. Especially the supremum axiom
+\begin{theorem}
+	A is a set of dedekind cuts and bounded above, then A has a supremum
+\end{theorem}
+\begin{proof}
+	Define \(\beta = \set{x|x\in\alpha \textnormal{ for some } \alpha \in A} = \bigcup\limits_{\alpha \in A}\alpha\) prove \(\beta\) is a Dedekind Cut\\
+	1) Nonempty and bounded above\\
+	\begin{math}
+		\tlet \beta > \alpha, \,\, \forall \alpha \in A , \exists z\notin \beta \implies \alpha \subset \beta , z \notin \alpha \textnormal{ therefore, z is outside } \beta \tand \alpha \tf \beta \text{ is bounded above}\\
+	\end{math}
+	2) \(x \in \beta, y<x,\text{ and by definition of }\beta ,  x\in \alpha \text{ for some }\alpha \implies y \in \alpha \implies y \in \beta\)\\
+	3) \(x\in \beta \text{ then }x \in \alpha \implies y \in \alpha \st x<y \tf y\in \beta\) \\
+	\(\tf \beta\) is a dedekind cut. For \(\beta\) to be a supremum, \(\alpha \in A \implies \alpha \subseteq \beta \implies \alpha \leq \beta\tf \beta\) is an upper bound of A.\\
+	Furthermore, let \(\gamma\) be an upper bound of A \(\implies \alpha \subseteq \gamma\implies \alpha \leq \gamma \,\, \forall \alpha \in A\) by definition of \(\beta \subseteq \gamma \implies \beta \leq \gamma \implies \beta\) is the supremum of A
+\end{proof}
+\subsection{Archemedian Property}
+\begin{definition}
+	Archemedian Property \\
+	F is an ordered field \(\tf\) F is archemedian iff\\
+	(Big archemedian)\(\forall x \in F, \exists n\in \N \st x<n\)\\
+	(Little archemedian)\(\forall y\in \R, y>0, \exists n\in\N \st \frac{1}{n}<y\)
+\end{definition}
+\begin{theorem}
+	F is an ordered field wiith the supremum property \(\implies\) F is archemedian
+\end{theorem}
+\begin{proof}
+	Assume, for contradiction, that F is not archemedian therefore, \(\exists x\in F \st \forall n\in\N, x>n \implies \N\) is bounded
+	\(\tf\) Let \(x=\sup\N\), notice, \(x\geq n+1 \tf x-1 \geq n\) since \(x-1\geq n \,\, \forall n \in \N, x-1\) is an upper bound, 
+	however \(x<x-1 \implies x\) is an upper bound smaller than the supremum shich, by definition of the supremum, is a contradiction
+\end{proof}
+
+
+
+\section{Sequences}
+\subsection{Characteristics and Properties of Sequences}
+\begin{definition}
+	(Infinite) Sequences\\
+	A sequence is a function \(f:\N \to S\), notated as \(\set{x_n}_{n\in \N} \subset S\)
+\end{definition}
+\begin{definition}
+	Convergence of Sequences \\
+	\(\set{x_n}_{n\in \N}\) converges to L \(\implies \lim_{n\to \infty}x_n=L\). This is represented formally as 
+	\[\ebz \,\,\, \exists N\in\N , n\geq N \implies \abs{x_n-L}<\epsilon\]
+\end{definition}
+\begin{lemma}
+	\(\set{x_n}\) converges \(\implies\) \(\set{x_n}\) is bounded
+\end{lemma}
+\begin{proof}
+	Let \(\epsilon = 1 \tf \,\, \exists N\in \N \st \,\, n\geq N\implies \abs{x_n -L}<1\) \\
+	\(\implies \abs{x_n} = \abs{x_n-L +L}\leq \abs{x_n-L} +\abs{L} < \abs{L}+1\) however, there may be cases such that \(x_n\) is erratic \\
+	\(\tf\) let the max \(\abs{x_n}\leq\max\set{\abs{x_1},...,\abs{x_n},\abs{L}+1} = M\) therefore, M is a bound of \(x_n\)
+\end{proof}
+\begin{definition}
+	Properties of infinite sequences \\
+	For \(\set{x_n}_{n\in\N}, \lim_{n\to\infty}\set{x_n}_{n\in\N}=L\) and \(\set{y_n}_{n\in\N}, \lim_{n\to\infty}\set{y_n}_{n\in\N}=H\)
+	\begin{enumerate}
+		\item for \(c\in \R\), \\\(\lim_{n\to\infty}(x_n+cy_n)=L+cM\)
+		\item \(\lim_{n\to\infty}(x_ny_n)=LM\)
+		\item \(\lim_{n\to\infty}\frac{x_n}{y_n}=\frac{L}{M}\) if \(M\neq 0\)
+	\end{enumerate}
+\end{definition}
+\begin{definition} \(\set{x_n}\) is non-decreasing if \(x_n \leq x_{n+1} \,\, \forall \in \N\)\end{definition}
+\begin{definition} \(\set{x_n}\) is non-increasing if \(x_n \geq x_{n+1} \,\, \forall \in \N\)\end{definition}
+\begin{theorem}
+	if \(\set{x_n}\) is non-decreasing and bounded above, then \(\set{x_n}\) converges
+\end{theorem}
+\begin{proof}
+	\(A=\set{x_n|n\in \N}\) with \(L=\sup A\)
+	\begin{align*}
+		&\ebz, \,\, \exists N \in \N, n\geq N \\
+		&\implies \abs{x_n -L}<\epsilon \\
+		&\implies \abs{L-x_n}<\epsilon \text{ since } L\geq x_n \\
+		&\implies L-x_m<\epsilon\,\, \forall n\in\N
+	\end{align*}
+	For the sake of contradiction, assume \(L-x_n \geq \epsilon \,\, \forall n \in \N \implies L-\epsilon \geq x_n\) \\
+	Therefore, \(L-\epsilon\) is an upper bound of A \(\implies L>L-\epsilon\) However, L is a supremum therefore, contradiction
+\end{proof}
+\begin{definition}
+	Subsequences \\
+	If \(\set{x_n}\subset \R\) is a sequence, a subsequence is a sequence s.t. \(\set{x_{n_k}}_{k\in\N}\subset\set{x_n}_{n\in\N}\) where \(n_1<n_2,...\)
+\end{definition}
+\begin{lemma}
+	Any sequence \(\set{x_n}\) contains a subsequence that is either non-increasing or non-decreasing
+\end{lemma}
+\begin{proof}
+	N is a peak point of \(\set{x_n}\) if \(x_m>x_n \,\, \forall m>N\) \\
+	Case 1: \(x_n\) has infinitely many peak points: \\
+	\(n_1<n_2<n_3... \implies x_{n_1}>x_{n_2}>x_{n_3}... \tf \) non-increasing \\
+	Case 2: \(x_n\) has finitely many peak points: \\
+	\(N_1<...<N_k \longleftarrow\) Peak points\\
+	Let \(n_1>N_k \tf n_1\) is not a peak point \\
+	\(n_2>n_1 \st x_{n_2} \geq x_{n_1}\) however \(n_2\) is not a peak point \(\tf \exists n_3 > n)2 \st x_{n_2}\geq x_{n_1}...\)
+\end{proof}
+\begin{corollary}
+	Bolzano-Weierstrass Theorem \\
+	Every boundned sequence in \(\R\) has a convergent subsequence
+\end{corollary}
+\subsection{Cauchy Sequences}
+\begin{definition}
+	Cauchy sequences \\
+	A sequence is cauchy iff 
+	\[\ebz \,\, \exists N \in \N \,\, m,n\geq N \implies \abs{x_n - x_m}<\epsilon\]
+\end{definition}
+\begin{theorem}
+	some sequence in \(\R\) is convergent iff its cauchy
+\end{theorem}
+\begin{proof}
+	.\\
+	\((\implies)\)\\
+	Since \(x_n\) is convergent, by definition, it follows that \(\ebz \,\, \exists N \in \N \,\, n\geq N \implies \abs{x_n - L}<\frac{\epsilon}{2}\) \\
+	From this, it follows that \\
+	\(\ebz \, \exists N\in\N \, n,m\geq N \implies \abs{x_n-x_m}=\abs{x_n-L+L-x_m}\leq \abs{x_n-L}+\abs{x_m-L}<\frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon\) \\
+	\((\impliedby)\)\\
+	Since \(x_n\) is cauchy, by definition, it follows that \(\ebz \,\, \exists N \in \N \,\, n,m\geq N \implies \abs{x_n - x_m}<\epsilon\) \\
+	By the Bolzano Weissman theroem \\
+	\(\ebz \, \exists N\in\N \, n_k,n\geq N \implies \abs{x_{n_k}-L}<\epsilon/2 \land\abs{x_n-L}<\epsilon/2 \implies \abs{x_n-x_{n_k}}\leq\abs{x_n-L}+\abs{x_{n_k}-L}<\epsilon\) \\
+\end{proof}
+\subsection{Reals Cauchy Sequence Construction}
+Steps for constructing real numbers using Cauchy Sequences\\
+\(\bullet\)Claim 1: \(x_n\) is cauchy \\
+\(\bullet\)Claim 2: \(\lim_{n\to\infty}\set{x_n}\notin \Q\) \\
+Let S be a colelction of Cauchy Sequences in \(\Q\), with this, let \(\set{x_n}~\set{y_n}\) be an equivalence relation such that
+\[\set{x_n} \sim \set{y_n}\iff \left(\ebz \, \exists N \in \N \, n\geq N \implies \abs{x_n-y_n}<\epsilon\right) \]
+then, real number operations may be defined with representatives of each equivalence classes of \([x_n]\)
+
+\newpage
+
+\section{Limits}
+\begin{definition}
+	\(\lim_{x\to a} =L\)
+	\[\lim_{x\to a} =L \iff \ebz\exists \delta>0 \st 0<\abs{x-a}<\delta \implies \abs{f(x)-L}<\epsilon\]
+\end{definition}
+\begin{definition}
+	One sided limits\\
+	\(\lim_{x\to a^+} =L \iff\lim_{x\downarrow a} =L \iff \ebz\,\exists \delta>0 \st 0<x-a<\delta \implies \abs{f(x)-L}<\epsilon \)
+	\(\lim_{x\to a^-} =L \iff\lim_{x\uparrow a} =L \iff \ebz\,\exists \delta>0 \st 0<a-x<\delta \implies \abs{f(x)-L}<\epsilon \)
+\end{definition}
+\begin{definition}
+	Infinite Limit \\
+	\(\lim_{x\to \infty} =L \iff \ebz\,\exists N>0 \, x>N \implies \abs{f(x)-L}<\epsilon \)
+\end{definition}
+
+\section{Continuity}
+\subsection{Characteristics of Continuous Functions}
+\begin{definition}
+	Continuity \\
+	f is continuous iff for some \(f: A \to B\), for some \(a\in A, \lim_{x\to a}f(x)=f(a)\)\\
+	Or, more formallly, \(\ebz, \,\, \exists \delta>0 \st \abs{x-a}<\delta \implies \abs{f(x)-f(a)}<\epsilon\)
+\end{definition}
+\begin{definition}
+	Continuity on a Closed Interval \\
+	for a function to be continuous on a closed interval, the function must be\
+
+	\begin{enumerate}
+		\item be continuous at (a,b)
+		\item \(\lim_{x\to a^+}f(x)=f(a) \land\lim_{x\to b^-}f(x)=f(b)\)
+	\end{enumerate}
+\end{definition}
+\begin{theorem}
+	Supppose f is continuous at a and \(f(a)\gtrless 0 \textnormal{ then } \exists \delta>0 \st \abs{x-a}<\delta \implies f(x)\gtrless0\)
+\end{theorem}
+\begin{proof}
+	Case 1: \(f(a)>0\)
+	\[\ebz \,\, \exists \delta>0 \implies \abs{x-a}<\delta \implies \abs{f(x)-f(a)}<\epsilon\]
+	Let \(\epsilon=\frac{1}{2}f(a)>0 \tf \exists \delta>0 \)
+	\begin{align*}
+		&\implies -\frac{1}{2}f(a)<f(x)-f(a)<\frac{1}{2}f(a) \\
+		&\implies \frac{1}{2}f(a)<f(x) \\
+		&\implies 0<f(x)
+	\end{align*}
+	Case 2: \(f(a)<0\)
+	\[\ebz \,\, \exists \delta>0 \implies \abs{x-a}<\delta \implies \abs{f(x)-f(a)}<\epsilon\]
+	Let \(\epsilon=-\frac{1}{2}f(a)>0 \tf \exists \delta>0 \)
+	\begin{align*}
+		&\implies +\frac{1}{2}f(a)<f(x)-f(a)<-\frac{1}{2}f(a) \\
+		&\implies \frac{1}{2}f(a)>f(x) \\
+		&\implies 0<-\frac{1}{2}f(a)<-f(x) \\
+		&\implies 0>f(x)
+	\end{align*}
+\end{proof}
+\subsection{Major Results of Continuity}
+\begin{theorem}\label{thm:1}
+	If f is continuous on \([a,b]\) and \(f(a)<0<f(b)\), then \(\exists x\in(a,b) \st f(x)=0\)
+\end{theorem}
+\begin{proof}
+	Let \(A=\set{x\in[a,b]|f(y)<0 \,\, \forall y\in[a,x]}\)\\
+	Since \(a\in A, A\neq \emptyset\) and since \(x\in[a,b]\), A is bounded above by b as \(f(b)>0\) \\
+	\( \tf \exists \alpha=\sup A \implies a<\alpha<b\)
+	\begin{align*}
+		\textnormal{Claim 1:}& f(\alpha)\nless0, \,\, \text{otherwise,} \\
+												 &\exists \delta > 0 \st x\in(\alpha-\delta, \alpha)	\implies f(x)<0 \\
+												 &\alpha \text{ is a supremum } \tf \exists x_0 \in A, x_0\in(\alpha-\delta, \alpha) \implies f([a,x_0])<0 \\
+												 &\text{Furthermore, we have x} \st x_1\in(\alpha, \alpha+\delta) \tf \text{ f is negative on }[x_0,x_1]\\
+												 &\implies \text{f is negative from }[a,x_1] \implies x_1\in A, \, x_1 >\alpha \text{ which is a contradiction}
+	\end{align*}
+	Claim 2: \(f(\alpha)\ngtr0\) follows by a similar idea \(\tf f(x)=0\)
+\end{proof}
+As a consequence, 
+\begin{corollary}\label{thm:IVT}
+	Intermediate Value Theorem \\
+	If f is continuous on \([a,b]\) and \(\min\set{f(a),f(b)}<c<\max\set{f(a),f(b)}\), then \(\exists x\in(a,b) \st f(x)=c\)
+\end{corollary}
+\begin{proof}
+	Assume \(f(a)<c<f(b)\), with this, let \(g(x)=f(x)-c \tf g(a)<0<g(b)\), by~\cref{thm:1}, \(\exists x\in[a,b] \st\) \(g(x)=0 \implies f(x)-c=0 \implies f(x)=c\)
+\end{proof}
+\begin{lemma}\label{lma:1}
+	If f is continuous at a, \(\exists \delta > 0 \st f\) is bounded above on \((a-\delta, a+\delta)\)
+\end{lemma}
+\begin{proof}
+	\(\lim_{x\to a}f(x)=f(a)\), Let \(\epsilon =1 , \exists \delta>0 \st \abs{x-a}<\delta \implies \abs{f(x)-f(a)}<1\)
+	\begin{align*}
+		&\implies -1<f(x)-f(a)<1\\
+		&\implies -1+f(a)<f(x)<1+f(a)\\
+		&\implies f(x)<1+f(a) \tf \text{f is bounded above by }f(a)+1 \text{ on }(a-\delta, a+\delta)
+	\end{align*}
+\end{proof}
+\newpage
+\begin{theorem}\label{thm:2}
+	If f is continuous under \([a,b]\, \text{ then }\, \exists N \st f(x)\leq N \,\, \forall x\in[a,b]\)
+\end{theorem}
+\begin{proof}
+	Let \(A=\set{x\in[a,b]|f\text{ if boudned above on }[a,x]}\). Obviously, \(A\neq\emptyset\) and A is bounded above by b \(\implies \sup A=\alpha\)\\
+	Supppose \(a<b\), by~\cref{lma:1}, \(\exists \delta>0 \st f\) is bounded on \((\alpha-\delta, \alpha+\delta)\). Since \(\alpha=\sup A, \)\\
+	\(\exists x_0 \in A \st x_0 \in (\alpha-\delta, \alpha) \implies f\) is also boudned on \([a,x_0]\). If \(x_1\) is any number with \(x_1\in(\alpha, \alpha + \delta)\), \\
+	then f is also boudned on \([x_0,x_1] \tf x_1\) is in A therefore contradiction \(\implies \alpha=b\).\\
+	\(\exists \delta>0 \st f\) is bounded on \(\set{x|b-\delta<c\leq b}\) \(\exists x_0 \in A \st b-\delta < x_0 < b \)\\
+	\(\tf b\) is bounded on \([a,x_0] \tand [x_0,b]\) thus, f is bounded on \([a,b]\)
+\end{proof}
+\begin{theorem}\label{thm:EVT}
+	Extreme Value Theorem \\
+	If f is continuous on \([a,b]\), then \(\exists y\in[a,b] \st f(y)\geq f(x)\forall x\in[a,b]\) ( To get minimum case, apply EVT maximum case on \(g(x)=-f(x)\))
+\end{theorem}
+\begin{proof}
+	\[\tlet A=\set{f(x)|x\in[a,b]}=\range{(f)}\]
+	by~\cref{thm:2}, A is bounded and \(A\neq\emptyset \implies \alpha=\sup A,\) suppose \(\alpha\neq f(y)\)\\
+	\(\tf \forall y\in[a,b], g(x)=\frac{1}{\alpha-f(x)}\) continuous on \([a,b] \implies \ebz \,\, \exists x \in [a,b] \st \abs{\alpha-f(x)}<\epsilon\)\\
+	\( \implies \exists x\in[a,b] \st \frac{1}{\alpha - f(x)}\implies g(x)>\frac{1}{\epsilon}=N \tf g(x)\) is not bounded, contradicting~\cref{lma:1} \(\tf \alpha=f(y) \text{ for some } y\in[a,b] \)
+\end{proof}
+
+\section{Differentiability}
+\subsection{Characteristics and Properties of Differentiability}
+\begin{definition}
+	Differential Quotient 
+	\begin{align*}
+		f'&=\lim_{x\to a}\frac{f(x)-f(a)}{x-a} \\
+			&=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}
+	\end{align*}
+\end{definition}
+\subsubsection{Basic Rules of Differentiation}
+\begin{theorem}
+	Product Rule\\
+	If \(f,g\) is differentiable at a, then \((f\cdot g)'=f'g+g'f\)
+\end{theorem}
+\begin{proof}
+	\begin{align*}
+		(f\cdot g)'&=\lim_{h\to0} \frac{f(x+h)g(x+h)-f(x)g(x)}{h}\\
+							 &=\lim_{h\to0} \frac{f(x+h)g(x+h)+f(x+h)g(x)-f(x+h)g(x)-f(x)g(x)}{h}\\
+							 &=\lim_{h\to0} f(x+h)\frac{g(x+h)+g(x)}{h}+ \lim_{h\to0}g(x)\frac{f(x+h)-f(x)}{h}\\
+							 &=f(x)g'(x)+ g(x)f'(x)\\
+	\end{align*}
+\end{proof}
+\begin{theorem}
+	Power Rule\\
+	\(f=x^n \implies f'=nx^{n-1}\)
+\end{theorem}
+\begin{proof}
+	By induction \\
+	(n=1)
+	Let \(f=x^n \tf\) 
+	\begin{align*}
+		f'=\lim_{h\to0}\frac{x+h-x}{h} = \lim_{h\to0}\frac{h}{h} = \lim_{h\to0}1 = 1 = 1x^{1-1}= nx^{n-1}
+	\end{align*}
+	Assume that for some \(n, f'=\lim_{h\to0}\frac{(x+h)^n-x^n}{h}=nx^{n-1}\)\\
+	At \(n+1\), we have 
+	\begin{align*}
+		f'&=\lim_{h\to0}\frac{(x+h)^{n+1}-x^{n+1}}{h}\\
+			&= \lim_{h\to0}\frac{(x+h)(x+h)^n-x\cdot x^n}{h} \\
+			&=\lim_{h\to0}\frac{(x+h)}{h} \lim_{h\to0}(x+h)^n - \lim_{h\to0}\frac{x}{h}\lim_{h\to0}x^n \\
+			&=\lim_{h\to0}\left(\frac{x}{h} + 1\right) \lim_{h\to0}(x+h)^n - \lim_{h\to0}\frac{x}{h}\lim_{h\to0}x^n \\
+			&=\lim_{h\to0}\left(\frac{x}{h}(x+h)^n+ (x+h)^n\right) - \lim_{h\to0}\frac{x}{h}\lim_{h\to0}x^n \\
+			&=\lim_{h\to0}\frac{x}{h}(x+h)^n+ \lim_{h\to0}(x+h)^n - \lim_{h\to0}\frac{x}{h}\lim_{h\to0}x^n \\
+			&=x\lim_{h\to0}\frac{\left((x+h)^n-x^n\right)}{h}+ \lim_{h\to0}(x+h)^n \\
+			&=xnx^{n-1}+ x^n  \text{ (By inductive hypothesis)}\\
+			&=(n+1)x^{n}\\
+	\end{align*}
+\end{proof}
+\begin{theorem}
+	Function reciprocal rule \\
+	If g is differentiable and \(g\neq 0\), then \(\left(\frac{1}{g}\right)' = -\frac{g'}{g^2}\)
+\end{theorem}
+\begin{proof}
+	\begin{align*}
+		\left(\frac{1}{g}\right)' &= \lim_{h\to0}\frac{\frac{1}{g(x+h)}-\frac{1}{g(x)}}{h}\\
+															&= \lim_{h\to0}\frac{g(x)-g(x+h)}{hg(x+h)g(x)}\\
+															&= \lim_{h\to0}\frac{g(x)-g(x+h)}{h}\lim_{h\to0}\frac{1}{g(x+h)g(x)}\\
+															&= -\lim_{h\to0}\frac{g(x+h)-g(x)}{h}\lim_{h\to0}\frac{1}{g(x+h)g(x)}\\
+															&= -g'\lim_{h\to0}\frac{1}{g(x+h)g(x)}\\
+															&= -\frac{g'}{g(x)g(x)}\\
+															&= -\frac{g'}{g^2}
+	\end{align*}
+\end{proof}
+\begin{corollary}
+	Quocient Rule \\
+	If \(g\neq 0 \) and \(g,f\) differentiable then \(\left(\frac{f}{g}\right)'=f'\frac{1}{g}-\frac{fg'}{g^2} = \frac{f'g-fg'}{g^2}\) 
+\end{corollary}
+\begin{theorem}
+	Chain Rule \\
+	If g is differentiable at a, and f is differentiable at \(g(a)\), then \(f\circ g\) is differentiable at a, and 
+	\[(f\circ g)'=f'\circ g \cdot g' \]
+\end{theorem}
+\begin{proof}
+	Let \(\phi=
+	\begin{cases}
+		\frac{f\circ g (a+h) - f\circ g (a)}{g(a+h)-g(a)} & \text{ if }g(a+h)-g(a)\neq 0\\
+		f'(g(a)) & \text{ if }g(a+h)-g(a)= 0
+	\end{cases}\) \\
+	f is differentiable at \(g(a)\) therefore \[\lim_{k\to0}\frac{f(g(a)+k)-f(g(a))}{k}=f'\circ g(a)\]
+	By definition \(\ebz, \,\, \exists \delta'>0 \st 0<\abs{k}<\delta' \implies \abs{\frac{f(g(a)+k)-f(g(a))}{k}-f'\circ g(a)}<\epsilon\) furthermore, by the\\
+	differentiability of g at a, g is continuous at a \(\tf \exists \delta>0 \st \abs{h}<\delta \implies \abs{g(a+h)-g(a)}<\delta'\)\\
+	Let \(k=g(a+h)-g(a)\neq 0 \tf \phi(h)=\frac{f(g(a+h))-f(g(a))}{g(a+h)-g(a)}=\frac{f(g(a+h))-f(g(a))}{k}\) then, it follows that 
+	\[\abs{\phi(h)-f'\circ g (a)}<\epsilon\]
+	Furthermore, if \(g(a+h)-g(a)=0, \text{ by definition of }\phi, \)
+	\[\abs{\phi(h)-f'\circ g (a)}<\epsilon\]
+	therefore, \(\lim_{h\to0}\phi(h)=f'\circ g(a)\) therefore, \(\phi\) is continuous now it follows that
+	\[\frac{f(g(a+h))-f(g(a))}{h}=\phi(h)\frac{g(a+h)-g(a)}{h}\]
+	even when \(g(a+h)-g(a)=0\) therefore, 
+	\begin{align*}
+		(f\circ g)'(a)&=\lim_{h\to0}\frac{f(g(a+h))-f(g(a))}{h}\\
+									&=\lim_{h\to0}\phi(h)\frac{g(a+h)-g(a)}{h}\\
+									&=(f'\circ g)\cdot g'
+	\end{align*}
+\end{proof}
+\subsubsection{Maxima and Minima}
+\begin{definition}
+	Maximum Points\\
+	Let \(x\in A\subseteq\text{Dom}(f)\) where f is a function. x is a maximum point of f on A if \(f(x)\geq f(y) \,\, \forall y\in A\) furthermore, \(f(x)\) is the maximum value
+\end{definition}
+\begin{definition}
+	Minimum Points\\
+	Let \(x\in A\subseteq\text{Dom}(f)\) where f is a function. x is a minimum point of f on A if \(f(x)\leq f(y) \,\, \forall y\in A\) furthermore, \(f(x)\) is the maximum value
+\end{definition}
+\begin{theorem}\label{thm:3}
+	Let \(f:(a,b)\to\R\). if \(x\in(a,b)\) is a max (or a min) for f on \((a,b)\), and f is differentiable at x, then \(f'(x)=0\)
+\end{theorem}
+\begin{proof}
+	Let f attain a maximum at x
+	By definition, \\
+	\((h>0)\)
+	\begin{align*}
+		f(x)&\geq f(x+h)\\
+		0&\geq f(x+h)-f(x)\\
+		0&\geq \frac{f(x+h)-f(x)}{h} \implies f'(x)=\lim_{h\to0^+ }\frac{f(x+h)-f(x)}{h}\leq 0 \\
+	\end{align*}
+	Furthermore, by the same process, on \(h<0\) we get 
+	\(f'(x)=\lim_{h\to0^- }\frac{f(x+h)-f(x)}{h}\geq 0\)\\
+	Since \(f'(x)\geq0 \land f'(x)\leq0 \implies f'(x)=0\) \\
+	Same process follows for when x is a minimum point
+\end{proof}
+\begin{definition}
+	Local maximum (or minimum) points \\
+	Let f be a function and \(A\subseteq\text{Dom}(f)\). \(x\in A\) is a local max (or min) point of f on A if \(\exists \delta>0 \st\) x is a max(min) point of f on \(A\cap(x-\delta,x+\delta)\)
+\end{definition}
+\begin{theorem}\label{thm:4}
+	If x is a local min/max for f on \((a,b)\) and f is a diff at x, then \(f'(x)=0\)
+\end{theorem}
+\begin{proof}
+	Application of~\cref{thm:3} on an interval
+\end{proof}
+\begin{definition}
+	Critical Points \\
+	Let f be a function and \(x\in A \subseteq \text{Dom}(f)\), then \(f'(x)=0\)is a critical point, Further, if it is a critical point, then it signifies either
+	\begin{enumerate}
+		\item x is a critical point on \((a,b)\)
+		\item \(x=a \tor x=b\)
+		\item \(x\in[a,b] \st f(x)\) is not differentiable at x
+	\end{enumerate}
+	If x is not 2 or 3, \(x\in(a,b) \tand f\) is differentiable at x \(\tf f'(x)=0\) by~\cref{thm:4}
+\end{definition}
+\begin{theorem}\label{thm:Rolles}
+	Rolles Theorem\\
+	If f is continuous on \([a,b]\) and differentiable on \((a,b)\) and \(f(a)=f(b)\), then \(\exists x\in (a,b) \st f'(x)=0\)
+\end{theorem}
+\begin{proof}
+	f is continuous on \([a,b] \implies f\) contains a max and/or a min on \([a,b]\)\\
+	Case 1: Assume max or min occurs on \(x\in(a,b)\) then, \(f'(x)=0\) by~\cref{thm:4} \\
+	Case 2: Assume max/min occurs at ends, since \(f(a)=f(b)\), max and min are equal \(\tf f \)is constant \(\implies f'(x)=0 \text{ everywhere in } x\in(a,b)\)
+\end{proof}
+\begin{theorem}\label{thm:MVT}
+	Mean Vale Theorem\\
+	If f is continuous on \([a,b]\) and diff on \((a,b)\), then \(\exists x\in(a,b) \st f'(x)=\frac{f(b)-f(a)}{b-a}\)
+\end{theorem}
+\begin{proof}
+	Let \(h(x)=f(x)-\left[\frac{f(b)-f(a)}{b-a}\right](x-a)\), let \(h(a)=f(a)\) and notice that\\
+	\(h(b)=f(b)-\left[\frac{f(b)-f(a)}{b-a}\right](b-a)=f(a) \implies h(a)=h(b)\) By Rolles Theorem(\cref{thm:Rolles})\\
+	\(\exists x\in[a,b] \st 0=h'(x)=f'(x)-\left[\frac{f(b)-f(a)}{b-a}\right] \implies f'(x)=\frac{f(b)-f(a)}{b-a}\)
+\end{proof}
+\begin{corollary}\label{crl:1}
+	For some interval I, if \(f'(x)=0 \,\, \forall x\in I \implies f\) is constant
+\end{corollary}
+\begin{proof}
+	Let \(a,b\in I \st a<b\) by MVT (\cref{thm:MVT}) \(\exists x\in I \st f'(x)=\frac{f(b)-f(a)}{b-a}\) \\ \( \implies 0=f'(x)=f(b)-f(a) \implies f(b)=f(a) \,\, \forall a,b\in I \tf f\) is constant
+\end{proof}
+\begin{corollary}
+	If f,g are defined on I and \(f'=g'\) then \(f=g+c\)
+\end{corollary}
+\begin{proof}
+	\(\exists c\in \R \st (f-g)'(x)=f'-g'=0\) by \cref{crl:1}, \(f-g=c \tf f=g+c\)
+\end{proof}
+\begin{corollary}\label{crl:2}
+	If \(f'\gtrless0 \implies f\) is increasing/decreasing on I
+\end{corollary}
+\begin{proof}
+	For \(f'>0\) \\
+	Let \(a<b \tf \text{By MVT (\cref{thm:MVT}) } \exists x\in(a,b) \st f'(x)=\frac{f(b)-f(a)}{b-a}>0 \tf f(b)>f(a)\) \\
+	The same follows for the decreasing case
+\end{proof}
+\begin{theorem}\label{thm:SDT}
+	Second Derivative Test\\
+	\(f'(x)=0 \land f''(x)>0 \implies f\) attains a local minimum at a \\
+	\(f'(x)=0 \land f''(x)<0 \implies f\) attains a local maximum at a
+\end{theorem}
+\begin{proof}
+	Assume \(f''(x)>0\) \\
+	By definition, \(f''(x)=\lim_{h\to 0 }\frac{f'(x+h)-f'(x)}{h} = \lim_{h\to 0 }\frac{f'(x+h)}{h} \) \\
+	\(\exists \delta_1>0 \st h\in(0,\delta_1) \st f'(a+h)>0 \tand \exists \delta_2>0 \st h\in(-\delta_2,0) \st f'(a+h)<0\) \\
+	By \cref{crl:2}, f is increasing by some interval to the right and decreasing by some interval to the left of a \(\implies\) f has a local min at a when \(f''(a)>0\), \(f''(a)<0\) follows similarly
+\end{proof}
+\begin{theorem}
+	Suppose \(f''\) exists, \\
+	if f attains a local minimum at a then \(f''(a)\geq 0\)\\
+	if f attains a local maximum at a then \(f''(a)\leq 0\)
+\end{theorem}
+\begin{proof}
+	Suppose f is a local minimum. If \(f''(a)<0\), then f would also have a local maximum at a by the second derivative test (\cref{thm:SDT}). Thus f must be constant in some interval containing a \\
+	\(\implies f'(a)=0\) which is a contradiction. Same follows for local maximum.
+\end{proof}
+\begin{theorem}
+	Suppose f is continuous at a and f' exists \(\forall x\) in an interval around a except possibly at \(x=a\). Further, suppose \(\lim_{x\to a}f'(x)\) exists, then \(f'(a)\) exists and \(f'(a)=\lim_{x\to a}f'(x)\)
+\end{theorem}
+\begin{proof}
+	By definition: \(\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}\) furthermore, f is continous on \([a,a+h]\) and differentiable on \((a,a+h)\), by MVT (\cref{thm:MVT}), \(\exists \alpha_h \in (a,a+h) \st f'(\alpha_h)=\frac{f(a+h)-f(a)}{h}\)\\
+	As \(h \to 0, \alpha_h\to a\) as \(f'(\alpha_h)=\frac{f(a+h)-f(a)}{h}\implies f'(a)=\frac{f(a+h)-f(a)}{h} = \lim_{h\to0}f'(\alpha_h) \implies \lim_{x\to a}f'(x)\) this implies that \(f'(a)\) exists 
+\end{proof}
+\begin{theorem}\label{thm:CMVT}
+	Cauchy/Generalized Mean Value Theorem\\
+	If f and g are continuous on \([a,b]\) and differentiable on \((a,b)\), then \(\exists x\in(a,b) \st\)\[ [f(b)-f(a)]g'(x) = [g(b)-g(a)]f'(x)\]
+\end{theorem}
+\begin{proof}
+	Let \(h(x)=f(x)[g(b)-g(a)]-g(x)[f(b)-f(a)] \tf h(a)=f(a)g(b)-f(b)g(a)=h(b) \tf \) by Rolles Theorem (\cref{thm:Rolles}) \(\exists x\in(a,b) \st h'(x)=0\)\\
+	\( \implies 0 = h'(x) = f'(x)[g(b)-g(a)]-g'(x)[f(b)-f(a)] \implies  [f(b)-f(a)]g'(x) = [g(b)-g(a)]f'(x)\)
+\end{proof}
+\begin{theorem}
+	L'hospitals Rule \\
+	DO THIS LATER
+\end{theorem}
+\subsection{Convexity \& Concavity}
+\begin{definition}
+	(Strictly) Convex \\
+	f is (strictly) convex on an interval if for some \(a,b\in I\), the line segment connecting \((a,f(a))\) and \((b,f(b))\) lie above the graph, this is represented as \[\frac{f(b)-f(a)}{b-a}>\frac{f(x)-f(a)}{x-a}\]
+	Alternativley, this is formulates as \[t\in(0,1), y<x \implies f(tx+(1-t)y)<tf(x)+(1-t)f(y)\]
+\end{definition}
+\begin{definition}
+	(Strictly) Concave \\
+	f is (strictly) concave on an interval if for some \(a,b\in I\), the line segment connecting \((a,f(a))\) and \((b,f(b))\) lie below the graph, this is represented as \[\frac{f(b)-f(a)}{b-a}<\frac{f(x)-f(a)}{x-a}\]
+	Alternativley, this is formulates as \[t\in(0,1), y<x \implies f(tx+(1-t)y)>tf(x)+(1-t)f(y)\]
+\end{definition}
+\begin{remark}
+	Note that for all proofs are in convexity and concavity may be proved by applying theorem to \(g=-f\)
+\end{remark}
+\begin{theorem}
+	Suppose f is strictly convex, if f is differentiable at a, th egraph of f lies above the tangent line excluding \((a,f(a))\) \\
+	If \(a<b\), f differentiable at a and b, then \(f'(a)<f'(b)\)
+\end{theorem}
+\begin{proof}
+	if \(0<h_1<h_2\)
+	\[\frac{f(a+h_1)-f(a)}{h_1}<\frac{f(a+h_2)-f(a)}{h_2}\]
+	\(\implies f'(a)<\frac{f(a+h)-f(a)}{h}, h>0\) \\
+	if \(0>h_1>h_2\)
+	\[\frac{f(a+h_1)-f(a)}{h_1}>\frac{f(a+h_2)-f(a)}{h_2}\]
+	\(\implies f'(a)>\frac{f(a+h)-f(a)}{h}, h<0\) \\
+	Suppose \(a<b \tf b-a>0 \implies f'(a)<\frac{f(b)-f(a)}{b-a}\), further \(a<b \tf a-b<0\)\\
+	\( \implies f'(b)>\frac{f(b)-f(a)}{b-a}>f'(a)\)
+\end{proof}
+\begin{lemma}\label{lma:2}
+	Suppose f differentiable and f' strictly increasing, if \(a<b\) and \(f(a)=f(b)\), then \(f(x)<f(a)=f(b) \,\, \forall x \in (a,b)\)
+\end{lemma}
+\begin{proof}
+	Suppose \(\exists x \in (a,b) \st f(x)\geq f(a)=f(b) \tf\) max of f on \([a,b]\) is in \((a,b)\). Let this max be \(x_0\implies f'(x_0)=0\). 
+	With MVT (\cref{thm:MVT}) on \([a,x_0]\), \(\implies \exists x_1\in(a,x_0) \st f'(x_1)=\frac{f(a)-f(x_0)}{a-x_0}\geq 0\) which contradicts f' being strictly increasing
+\end{proof}
+\begin{theorem}\label{thm:5}
+	\(f\) is differentiable and \(f'\) is increasing, then \(f\) is strictly convex
+\end{theorem}
+\begin{proof}
+	Let \(g(x)=f(x)-\frac{f(b)-f(a)}{b-a} (x-a) \implies g(a)=g(b)=f(a)\) by \cref{lma:2},\\
+	\(f(x)<f(a) \,\, x\in(a,b) \tf f(x)-\frac{f(b)-f(a)}{b-a}<f(a) \implies \frac{f(b)-f(a)}{b-a}>\frac{f(x)-f(a)}{x-a}\)
+\end{proof}
+\begin{theorem}
+	If f is differentiable and graph of f lies above each tangent line except where they intersect, then f is strictly convex
+	\(\implies f(b)>L(b)=f'(a)(b-a)+f(a)\)
+\end{theorem}
+\begin{proof}
+	Let \(M(x)=f'(b)(x-b)+f(b) \tand L(x)=f'(a)(x-a)+f(a) \,\,\,\,\,\,\,\, (a<b)\) \\
+	then \(f(a)>M(a)=f'(b)(a-b)+f(b) \)
+	\begin{align*}
+		\implies f(a)+f(b)&>M(a)+L(b)\\
+											&=f'(a)(b-a)+f(a)+f'(b)(a-b)+f(b)\\
+		0&>f'(a)(b-a)+f'(b)(a-b)
+	\end{align*}
+	\(a<b \implies b-a>0\)
+	\begin{align*}
+		&\implies f'(b)(b-a)>f'(a)(b-a)\\
+		&\implies f'(b)>f'(a)\\
+		&\implies \cref{thm:5}
+	\end{align*}
+\end{proof}
+As a conseqeunce
+\begin{theorem}
+	If f is differentiable on an interval \& intersects its tangent lines just once, then f is either strictly convex or concave on an interval
+\end{theorem}
+\begin{definition}
+	Inflection Point\\
+	a is an inflection point of f if the tangent line at \((a,f(a))\) crosses the graph
+\end{definition}
+\subsection{Inverse functions}
+\begin{theorem}\label{thm:6}
+	If f is continuous and injective on an interval , then f is increasing or decreasing
+\end{theorem}
+\begin{proof}.
+	\(\,\) 
+	\begin{enumerate}
+		\item Suppose \(a,b,c \in I \tand a<b<c\) then either \\
+			then either \(f(a)<f(b)<f(c) \tor f(a)>f(b)>f(c)\). Suppose that \(f(a)<f(c)\). If \(f(b)<f(a)\),\\
+			then by IVT (\cref{thm:IVT}) on the interval \(x\in[b,c] \st f(x)=f(a)\) which is a contradiction on\\
+			the injectivity of \(f\). This follows for the second case.
+		\item for some \(a<b<c<d\), I may be applied to \(a<b<c \tand b<c<d\)
+		\item for any \(a,b \in I \tand a<b,\) and suppose that \(f(a)<f(b)\), then f is increasing and 2 can be applied for any set of points \(\set{a,b,c,d}\)
+	\end{enumerate}
+\end{proof}
+\begin{remark}
+	\(f\) continuous and increasing or decreasing \(\implies f^{-1}\) also continuous and increasing or decreasing 
+\end{remark}
+\begin{theorem}
+	If \(f\) is continuous and injective on an interval, then \(f^{-1}\) is also continuous and injective on the interval
+\end{theorem}
+\begin{proof}
+	ADD THIS
+\end{proof}
+\begin{theorem}
+	Inverse Function Theorem\\\
+	If f is continuous and injective on an interval, f is differentiable on \(a=f^{-1}(b)\), and \\
+	\(f'\circ f^{-1}(b)\neq0 \implies f^{-1} \text{ is differentiable and } (f^{-1})'=\frac{1}{f'\circ f^{-1}}\)
+\end{theorem}
+\begin{proof}
+\end{proof}
+
+\end{document}
+
+
