@@ -1,0 +1,230 @@
+\documentclass[12pt, letterpaper]{extarticle}
+\usepackage{math}
+\usepackage{tikz-cd}
+\usepackage{graphicx}
+\allowdisplaybreaks
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+ 
+\begin{document}
+\begin{titlepage}
+	\centering
+	\vspace*{1cm}
+
+	{\Huge\bfseries Algebra \par}
+	\vspace{0.5cm}
+	{\Large Lobre \par}
+	\vspace{1.5cm}
+
+	%\includegraphics[width=0.7\textwidth]{Cover.png}
+	\vfill
+\end{titlepage}
+\newpage
+\tableofcontents
+\newpage
+
+\section{Preliminaries}
+\subsection{Fields}
+\begin{definition}\label{def:field}
+	Fields \\
+	A field is an algebraic structure, defined on 2 operations ("addition" and "multiplication")
+	\[+: F\times F \to F \,\,\, \cdot: F\times F \to F\]
+	And following a set of axioms being:\\
+	\(\bullet\) General Field Axioms
+	\begin{enumerate}
+		\item Assosiativity of operations
+		\item Commutativity of operations
+		\item Existance of operator specific identities
+		\item Existance of operator specific inverses (excluding the additative identity which lacks a multiplicative identity)
+		\item Distributivity
+	\end{enumerate}
+\end{definition}
+\subsection{Functions}
+\begin{definition}
+	(Pre)image
+	\begin{equation*}
+	\begin{tikzcd}[column sep=huge]
+		f(x) \arrow[r, shift left,"\text{image of}"]  &
+		x \arrow[l, shift left,"\text{preimage of}"]  &
+	\end{tikzcd}
+	\end{equation*}
+\end{definition}
+\begin{definition}\label{def:inj}
+	Injection
+	\[f(x_1)=f(x_2) \implies x_1=x_2\]
+\end{definition}
+\begin{definition}\label{def:sur}
+	Surjection\\
+	For some \(f:X\to Y, \range{(f)}=Y\)
+\end{definition}
+\begin{definition}
+	Bijection\\
+	Both Injective (\cref{def:inj}) and surjective(\cref{def:sur})
+\end{definition}
+\subsection{Matricies}
+\begin{definition}
+	Matrix\\
+\(m=\vect{a_{11} &\cdots &a_{1n} \\ \vdots &\ddots &\vdots \\ a_{m1} &\hdots &a_{mn}}\)\\
+	A matrix is a 2s array of m rows and n columns of elements (\(m\times n\))\\
+	\(M_{m\times n}(F)={m\times n\text{ matrix with eqntries in F }} \tf a_{ij}\in F\)\\
+	\(+_{M_{m\times n}}: \text{entrywise}\,\,\, \cdot_{M_{m\times n}}: F\to M_{m\times n}{F} \text{entrywise}\)
+\end{definition}
+\subsection{Relations}
+\begin{definition}
+	Relation\\
+	A relation is where a pair \((x,y)\in S\times T\) satisfy the condition that \((x,y)\in R \subseteq S\times T\)
+\end{definition}
+\begin{definition}
+	Trivial Relation\\
+	\(s\sim_{\text{tr}}t \,\, \forall s,t\in S\)
+\end{definition}
+\subsubsection{Equivalence Relation}
+\begin{definition}
+	Equivalence Relation\\
+	A special relation which fufills 3 axioms being:\\
+	For some set X equipped with \(\sim, (X,\sim), \forall x,y,z\in X\)
+	\begin{enumerate}
+		\item Reflexivity: \(x\sim x\)
+		\item Symmerty: \(x\sim y \implies y\sim x\)
+		\item Transitivity: \(x\sim y \land y\sim z \implies x\sim z\)
+	\end{enumerate}
+\end{definition}
+\begin{definition}
+	Equivalence Classes\\
+	Let \((S,\tilde)\) where \(t\in S, \)then \(C_t=\set{x\in S | x\in t}\) where t is the \textbf{Representative} of the equivalence class
+\end{definition}
+\paragraph{Properties}
+\begin{theorem}
+	Let \((S,\sim)\) where \(~\) is an equivalence relation \(\tf, \exists T\subseteq S \st\)
+	\begin{enumerate}
+		\item \(\cup_{t\in T}C_t =S\)
+		\item \(t,t'\in T \land t\neq t' \implies C_t\cap C_{t'}=\emptyset\)
+	\end{enumerate}
+\end{theorem}
+\begin{proof} .\\
+	DO THISS
+	1) \\
+	2)
+\end{proof}
+\subsection{Modular Arithmatic}
+\begin{definition}
+	Congruence\\
+	Let \(m\in\N m>0, \tand a,b\in\Z\). a is congruent to \(b \,\, \Mod m\) (notated as \(a\equiv b (m) \text{ or }a\equiv b \Mod m \)) if \(m|a-b \in \Z\)
+\end{definition}
+\begin{lemma}\label{lemma:1}
+	For \(m\in\N,a,b \in \Z, a \equiv b(m) \iff a=b+km\) for some \(k\in \Z\)
+\end{lemma}
+\begin{proof} .\\
+	\((\implies)\) Assume \(a\equiv b(m)\) \\
+	By definition, this is equivalent to \(m|a-b \implies \frac{a-b}{m}=k\in\Z \implies a=b+km\) \\
+	\((\impliedby)\) Assume \(a=b+km \text{ for some } k\in\Z\) 
+	\[a=b+km \implies a-b=km \implies \frac{a-b}{m}=k \in \Z \tf m|a-b \overset{\text{by def}}\implies a\equiv b(m)\]
+\end{proof}
+\begin{definition}
+	Congruence Classes\\
+	Congruence classes are equivalence classes equipped with the congruence equivalence relation \(\Mod n\). This is notated as \(C_t \tor \overline t\) where t is the class representativve
+\end{definition}
+\begin{theorem}\label{thm:1}
+	Division with remainder \\
+	Let \(m\in \N \,\, \forall a\in\Z, \exists\) a unique element \(r\in\set{0,1,\dotso, m-1} \st a\equiv r(m)\) 
+\end{theorem}
+\begin{proof}~\\
+	\begin{tabular}{@{}l l@{}}
+		Existence: &Consider all integer multiples of m \(\implies m\Z =\set{(0,\pm m, \pm 2m,...)}\)\\
+							 & This set covers the whole \(\R\) line and due to the archemedian principle \\
+							 & \(\forall x\in\R \,\, \exists n\in \N, \st, x<n\) For \(a\in\Z, \exists k\in\Z \st km\leq a\leq (k+1)m \implies\)\\
+							 & \(0 \leq a-km<m\) by \cref{lemma:1}, \(\exists r\in\set{0,1,...,m-1}\) by construction\\
+	\end{tabular}~\\
+	\begin{tabular}{@{}l l@{}}
+		Uniqueness: &Assume \(a=r+km \land a=r'+k'm\)\\
+								&\(\implies km+r=k'm+r'\)\\
+								&\(\implies m(k-k')=r'-r \tf m|k-k' \text{as} k-k'=\frac{r-r'}{m}\)\\
+								&Since \(0\leq r,r' < m\). It is implied that \(-m<r-r'<m\) therefore\\
+								&1) \(r-r' \in \Z \st -m<r-r'<m\)\\
+								&2) \(m|r-r'\)\\
+								&\( \implies\frac{-m}{m}<\frac{r-r'}{m}<\frac{m}{m} \implies -1<\frac{r-r'}{m}<1 \implies \frac{r-r'}{m}=0 \implies r-r'=0 \implies r=r'\)\\
+								&This implies that r is unique
+	\end{tabular}
+	~ \\
+\end{proof}
+\begin{remark}
+	A consequence of \cref{thm:1} is that \(\Z = \cup_{i=0}^{m-1}C_{i}\) where \(C_r\) is a congruence class of r under mod m and where \(r\in\set{0,...,m-1}\) are the standard representatives
+\end{remark}
+\subsubsection{The Integers mod m}
+\begin{definition}
+	Ring\\
+	A ring is an algebraic structure, similar to a field( \cref{def:field} ) however excluding the "multiplications" commutativity and the existance of a "multiplicative" inverse. Further, a ring is known as a \textbf{commutative ring} if multiplication commutes
+\end{definition}
+\begin{definition}
+	\(\Z/m\Z\)\\
+	\(\Z/m\Z=\set{C_0,...,C_{m-1}}\) is a commutative ring where C is the congruence class equipped with congruence mod m equipped with addition and multiplication. This is notated as \(C_n \iff \overline n\)
+\end{definition}
+\begin{theorem}
+	For \(m\in\N\,\,\Z/m\Z\) is a field \(\iff\) m is prime
+\end{theorem}
+\begin{proof}~\\
+	Assume all field axioms excluding existance of multiplicative inverses are true by definition of a commutative ring
+	\((\implies)\) Assume m is not prime \(\tf \exists a,b\in\N \st \, 1<a,b<m, a\cdot b=m\)\\
+	Assume \(\overline a \tand \overline b\) have multiplicative inverses \(\tf \exists\, \overline r, \overline s \in \Z/m\Z \st \overline a \overline m = 1, \overline b \overline s =1\)\\
+	\(\overline 1 = \overline 1 \cdot \overline 1 = (\overline a \cdot \overline m) = (\overline a \overline b)(\overline m \overline s)=\overline 0(\overline m \overline s)= \overline 0 \tf \overline 1 = \overline 0\) which contradicts the field axioms \(\implies \Z/m\Z\) is not a field\\
+	\((\impliedby)\) Assume m is prime
+	\begin{quote}
+		\begin{definition}
+			Alternate prime definition\\
+			\(p \in \N \land p>1\) is prime if \(\forall x,y\in\Z, x\neq y \tand p\nmid x \tand p\nmid y\), then \(p\nmid xy\)
+		\end{definition}
+	\end{quote}
+	\begin{quote}
+		\begin{lemma}
+			Let m be prime \(x\in\Z/m\Z, x\neq \overline0\), \[f_x:\Z/m\Z \to \Z/m\Z \text{ where } f_x(y)=x\cdot y\] is a bijection
+		\end{lemma}
+		\begin{proof}~\\
+			\begin{tabular}{@{}l l@{}}
+				Injectivity: & By definition \(a\neq b \implies f(a)\neq f(b)\), Let \(a,b\in\Z/m\Z\) where \\
+										 & \(\exists \tilde{a}, \tilde{b} \in \Z \st \overline{ \tilde{a}}=a \), since \(a\neq b, \tilde{a}\equiv\tilde{b}(m) \tf m\nmid(\tilde{b}-\tilde{a})\)\\
+										 & Similarly \(x,\tilde{x} \in \Z, x\neq 0\) and since \(x\neq 0, m\nmid \tilde{x} \implies m\nmid \tilde{x}(\tilde{b}-\tilde{a})\)\\
+										 & \(\implies m\nmid (\tilde{x}\tilde{b}-\tilde{x}\tilde{a}) \tf \tilde{x}\tilde{b}\not\equiv\tilde{x}\tilde{a}(m) \implies xa\neq xb\,\, \Z/m\Z\)\\
+				Surjectivity: & Since \(\Z/m\Z\) is finite \(f_x\) is a bijection \(\tf f_x\) is bijective
+			\end{tabular}~\\
+		\end{proof}
+	\end{quote}
+	\(\tf \forall s\in\Z/m\Z, \exists y\in\Z/m\Z \st f_x(y)=s\) even when \(s=1 \tf\) by definition, the multiplicative inverse exists. Since for \(x\neq \overline 0,\) the multiplicative inverse when m is prime \(\tf \Z/m\Z \)is a field
+\end{proof}
+\begin{definition}
+	Finite fields\\
+	Let p be prime, then \(\Z/p\Z=\F_p\) is called the field with p elements
+\end{definition}
+
+\newpage
+
+\section{Vector Spaces}
+\begin{definition}
+	Vector space\\
+	Let F be a field, and V be a vector space over F is an algebraic structure equipped with 2 operations being
+	\[+: V\times V \to V \,\,\, \cdot: V\times F \to V\]
+	With the axioms being:
+	\begin{enumerate}
+		\item Assosiativity of both operations
+		\item Commutativity of both operations
+		\item Existance of + identity
+		\item Existance of + inverse
+		\item Existance of \(\cdot\) identity
+		\item Distributivity of both operations
+	\end{enumerate}
+\end{definition}
+\subsection{Subspaces}
+\begin{definition}
+	Subspace \\
+	For some vector space V, \(W\subseteq V\) is a subspace \st OPerations of V are closed under W
+\end{definition}
+\begin{theorem}
+	Subspace Critereon
+	\begin{enumerate}
+		\item \(W\neq\emptyset\)
+		\item \((W,+)\) is closed
+		\item \((W,\cdot)\) is closed
+	\end{enumerate}
+\end{theorem}
+\end{document}
+
+
